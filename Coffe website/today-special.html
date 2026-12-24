@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="shortcut icon"
+      href="./Assets/images/favicon.ico"
+      type="image/x-icon"
+    />
+
+    <title>Cafe House</title>
+
+    <style>
+      :root {
+        --bg: #faf7f2;
+        --surface: #ffffff;
+        --dark: #171513;
+        --dark-2: #24201d;
+        --text: #302b27;
+        --muted: #746b63;
+        --accent: #d89a3a;
+        --accent-2: #f4bd68;
+        --border: #eadfd2;
+        --shadow: 0 18px 50px rgba(43, 31, 20, 0.1);
+        --radius: 22px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        overflow-x: hidden;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      button {
+        font: inherit;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .nav {
+        width: 100%;
+        height: 74px;
+        padding: 0 clamp(18px, 5vw, 80px);
+        background: rgba(18, 16, 14, 0.96);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(14px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--accent-2);
+        white-space: nowrap;
+      }
+      .logo img {
+        width: 48px;
+        height: 28px;
+        object-fit: contain;
+      }
+      .cafe {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 20px;
+        letter-spacing: 0.02em;
+      }
+      .home-menus {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: clamp(16px, 3vw, 36px);
+        color: #fff;
+      }
+      .home-menus > div {
+        position: relative;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: 0.25s ease;
+      }
+      .home-menus > div:hover {
+        color: var(--accent-2);
+        transform: translateY(-1px);
+      }
+      .home-menu {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .home-logo {
+        width: 14px;
+        height: 14px;
+        object-fit: contain;
+      }
+      .span {
+        color: var(--accent-2);
+      }
+      .nav-underline {
+        position: absolute;
+        width: 30px;
+        left: 50%;
+        bottom: -10px;
+        transform: translateX(-50%);
+      }
+
+      .hero {
+        min-height: 650px;
+        background:
+          radial-gradient(
+            circle at 50% 25%,
+            rgba(216, 154, 58, 0.16),
+            transparent 28%
+          ),
+          linear-gradient(135deg, #171513, #29231e);
+        color: #fff;
+        padding: clamp(70px, 9vw, 115px) 20px 0;
+        overflow: hidden;
+        position: relative;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.07) 1px,
+          transparent 1px
+        );
+        background-size: 24px 24px;
+        opacity: 0.25;
+        pointer-events: none;
+      }
+      .hero-content {
+        width: min(100%, 1050px);
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+      .light {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: clamp(25px, 8vw, 110px);
+        margin: -48px 0 52px;
+      }
+      .light img {
+        margin-top: -70px;
+        width: clamp(70px, 11vw, 150px);
+        filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.25));
+      }
+      .welcome {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        color: #f4eee7;
+        font-family: Georgia, serif;
+        font-size: clamp(14px, 2vw, 19px);
+      }
+      .welcome-line {
+        width: clamp(55px, 10vw, 150px);
+        opacity: 0.8;
+      }
+      .h-h1 {
+        color: var(--accent-2);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(38px, 7vw, 72px);
+        line-height: 1.05;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        margin-top: 18px;
+      }
+      .h-h6 {
+        width: min(100%, 650px);
+        margin: 18px auto;
+        color: #c9c1b9;
+        font-size: clamp(12px, 1.4vw, 15px);
+        line-height: 1.8;
+        font-weight: 400;
+      }
+      .d-btn {
+        width: 105px;
+        margin: 22px auto;
+        cursor: pointer;
+        transition: 0.3s ease;
+        filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.25));
+      }
+      .d-btn:hover {
+        transform: translateY(-4px) scale(1.04);
+      }
+      .table-img {
+        /* width: min(80%, 560px); */
+        width: 100%;
+        height: 600px;
+        margin-top: 10px;
+        filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.3));
+        z-index: 3;
+      }
+
+      .main {
+        width: min(100% - 32px, 1200px);
+        margin: auto;
+        padding: clamp(60px, 8vw, 100px) 0;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: clamp(65px, 8vw, 95px) 0 30px;
+      }
+      .section-title img {
+        width: 25px;
+        height: 25px;
+        object-fit: contain;
+      }
+      .section-title span {
+        color: var(--accent);
+        font-family: Georgia, serif;
+        font-size: clamp(23px, 3vw, 30px);
+        font-weight: 600;
+      }
+
+      .popular-items {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 250px));
+        gap: 22px;
+        justify-content: center;
+      }
+      .pop-card {
+        background: var(--surface);
+        padding: 12px;
+        min-height: 0;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition: 0.3s ease;
+      }
+      .pop-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 24px 55px rgba(43, 31, 20, 0.15);
+      }
+      .pop-card img {
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+      }
+      .pop-h3 {
+        margin: 15px 3px 7px;
+        color: #655b53;
+        font-family: Georgia, serif;
+        font-size: 20px;
+      }
+      .pop-h3-span {
+        font-size: 30px;
+        color: var(--accent);
+      }
+      .pop-card hr {
+        border: 0;
+        border-top: 1px solid var(--border);
+      }
+      .pop-p {
+        margin: 10px 3px 5px;
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      .special-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+        gap: 18px;
+        max-width: 1000px;
+        margin: auto;
+      }
+      .special-main {
+        position: relative;
+        min-height: 390px;
+        border: 0;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .special-main img {
+        width: 100%;
+        height: 100%;
+        min-height: 390px;
+        object-fit: cover;
+      }
+      .special-main::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 35%, rgba(0, 0, 0, 0.82));
+      }
+      .special-main-text {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        bottom: 22px;
+        z-index: 2;
+        color: #fff;
+      }
+      .special-main-text h4 {
+        font:
+          600 25px Georgia,
+          serif;
+        margin-bottom: 7px;
+      }
+      .special-main-text p {
+        font-size: 13px;
+        line-height: 1.6;
+        color: #e7dfd8;
+      }
+      .special-side {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 18px;
+        border: 0;
+        padding: 0;
+      }
+      .special-box {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        min-height: 185px;
+      }
+      .special-box::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 30%, rgba(0, 0, 0, 0.75));
+      }
+      .special-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .special-box p {
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        right: 15px;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        z-index: 2;
+      }
+
+      .daily-menu {
+        max-width: 950px;
+        margin: 80px auto 0;
+      }
+      .daily-content {
+        display: grid;
+        grid-template-columns: minmax(190px, 280px) 1fr;
+        gap: 55px;
+        align-items: center;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: clamp(25px, 5vw, 50px);
+        box-shadow: var(--shadow);
+      }
+      .daily-image img {
+        width: 100%;
+        max-width: 280px;
+        margin: auto;
+      }
+      .daily-text p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 18px;
+      }
+      .daily-text ol {
+        padding-left: 20px;
+        color: #625850;
+        font-size: 13px;
+        line-height: 2;
+      }
+      .dm-btn {
+        display: inline-block;
+        margin-top: 22px;
+        padding: 11px 22px;
+        color: #fff;
+        background: var(--dark);
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        transition: 0.25s ease;
+      }
+      .dm-btn:hover {
+        background: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .f-mean {
+        width: 100%;
+        background: var(--dark);
+        color: #fff;
+        padding: 65px 20px;
+      }
+      .footer-content {
+        max-width: 1050px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 55px;
+      }
+      .footer-content h3 {
+        color: var(--accent-2);
+        margin-bottom: 14px;
+        font-family: Georgia, serif;
+        font-size: 16px;
+        letter-spacing: 0.08em;
+      }
+      .footer-content p,
+      .footer-content li {
+        font-size: 12px;
+        line-height: 1.9;
+        color: #c8c0b8;
+      }
+      .footer-content ul {
+        list-style: none;
+      }
+      .copyright {
+        text-align: center;
+        padding: 18px;
+        background: #100f0d;
+        color: #777;
+        font-size: 11px;
+      }
+
+      @media (max-width: 1024px) {
+        .popular-items {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .special-layout {
+          grid-template-columns: 1.2fr 1fr;
+        }
+        .table-img {
+          width: 80%;
+          height: auto;
+        }
+      }
+      @media (max-width: 760px) {
+        .nav {
+          min-height: 68px;
+          padding: 12px 18px;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        .logo {
+          margin: auto;
+        }
+        .home-menus {
+          width: 100%;
+          justify-content: center;
+          gap: clamp(10px, 4vw, 22px);
+          padding-bottom: 3px;
+        }
+        .home-menus > div {
+          font-size: 10px;
+          letter-spacing: 0.04em;
+        }
+        .home-logo,
+        .nav-underline {
+          display: none;
+        }
+        .hero {
+          padding-top: 70px;
+          min-height: 580px;
+        }
+        .light {
+          gap: 12px;
+        }
+        .light img {
+          width: 100px;
+          margin-top: -10px;
+        }
+        .table-img {
+          width: 96%;
+          margin-bottom: -35px;
+        }
+        .main {
+          width: min(100% - 24px, 650px);
+          padding-top: 55px;
+        }
+        .popular-items {
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+        }
+        .pop-card {
+          padding: 9px;
+          border-radius: 17px;
+        }
+        .pop-card img {
+          height: 125px;
+          border-radius: 12px;
+        }
+        .pop-h3 {
+          font-size: 16px;
+        }
+        .pop-h3-span {
+          font-size: 24px;
+        }
+        .special-layout {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        .special-main {
+          min-height: 300px;
+        }
+        .special-main img {
+          min-height: 300px;
+        }
+        .special-side {
+          height: 320px;
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 1fr;
+        }
+        .special-box {
+          min-height: 0;
+        }
+        .daily-content {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          text-align: center;
+        }
+        .daily-image img {
+          max-width: 220px;
+        }
+        .daily-text ol {
+          text-align: left;
+          display: inline-block;
+        }
+        .footer-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 30px;
+        }
+      }
+      @media (max-width: 480px) {
+        .nav {
+          padding: 10px 12px;
+
+          display: flex;
+          flex-direction: column;
+        }
+        .cafe {
+          font-size: 18px;
+        }
+
+        .logo img {
+          width: 42px;
+        }
+
+        .home-menus > div {
+          font-size: 8px;
+        }
+        .home-menus {
+          gap: 9px;
+          margin-right: 50px;
+        }
+        .hero {
+          padding: 55px 14px 0;
+        }
+        .light img {
+          width: 90px;
+        }
+        .light {
+          margin-top: -43px;
+          margin-bottom: 30px;
+        }
+        .welcome {
+          gap: 8px;
+          font-size: 13px;
+        }
+        .welcome-line {
+          width: 40px;
+        }
+        .h-h1 {
+          font-size: 31px;
+          letter-spacing: 0.05em;
+        }
+        .h-h6 {
+          font-size: 11px;
+          line-height: 1.7;
+        }
+        .d-btn {
+          width: 90px;
+        }
+        .table-img {
+          width: 400px;
+          max-width: none;
+          margin-left: -5%;
+          margin-bottom: -20px;
+        }
+        .main {
+          width: min(100% - 20px, 600px);
+          padding-bottom: 55px;
+        }
+        .best-c-p {
+          font-size: 12px;
+        }
+        .popular-items {
+          grid-template-columns: 1fr;
+        }
+        .pop-card img {
+          height: 190px;
+        }
+        .section-title {
+          margin-top: 55px;
+        }
+        .special-main,
+        .special-main img {
+          min-height: 250px;
+        }
+        .special-side {
+          height: 240px;
+        }
+        .daily-content {
+          padding: 25px 18px;
+          border-radius: 20px;
+        }
+        .footer-content {
+          gap: 25px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <header>
+      <nav class="nav">
+        <div class="logo">
+          <img src="./Assets/images/logo.png" alt="Cafe House Logo" />
+
+          <span class="cafe"> Cafe House </span>
+        </div>
+
+        <div class="home-menus">
+          <div class="home-menu">
+            <img src="./Assets/images/logo.png" alt="" class="home-logo" />
+
+            <a href="./index.html"><span class="span"> HOME </span></a>
+            <img
+              src="./Assets/images/nav-underline.png"
+              alt=""
+              class="nav-underline"
+            />
+          </div>
+
+          <a href="./today-special.html" class="today-special-menu"
+            >TODAY SPECIAL</a
+          >
+
+          <a href="./menu.html" class="menu">MENU</a>
+
+          <a href="./conncat.html" class="contact-menu">CONTACT</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="light">
+          <img src="./Assets/images/light.png" alt="Light" />
+
+          <img src="./Assets/images/light.png" alt="Light" />
+
+          <img src="./Assets/images/light.png" alt="Light" />
+        </div>
+
+        <div class="welcome">
+          <img
+            src="./Assets/images/header-line.png"
+            alt=""
+            class="welcome-line"
+          />
+
+          <span style="font-size: 40px"> Today Specail </span>
+
+          <img
+            src="./Assets/images/header-line.png"
+            alt=""
+            class="welcome-line"
+          />
+        </div>
+
+        <h1 class="h-h1">CAFE HOUSE</h1>
+
+        <p class="h-h6">
+          Welcome to Cafe House, where every cup tells a story. Our cozy
+          atmosphere and expertly crafted beverages make us the perfect place
+          for cafe lovers. Enjoy our premium selection of freshly brewed coffee,
+          artisanal teas, and delicious pastries in a warm, inviting
+          environment.
+        </p>
+
+        <img
+          src="./Assets/images/tm-brown-button.png"
+          alt="Discover"
+          class="d-btn"
+        />
+
+        <img
+          src="./Assets/images/table-set.png"
+          alt="Cafe Table"
+          class="table-img"
+        />
+      </div>
+    </section>
+
+    <!-- =========================
+         MAIN
+    ========================= -->
+
+    <main class="main">
+      <!-- =========================
+             POPULAR ITEMS
+        ========================= -->
+
+      <section id="menu">
+        <div class="section-title">
+          <img src="./Assets/images/logo.png" alt="" />
+
+          <span> Popular Items </span>
+        </div>
+
+        <div class="popular-items">
+          <div class="pop-card">
+            <img src="./Assets/images/menu-1.jpg" alt="Americano" />
+
+            <h3 class="pop-h3"><span class="pop-h3-span">A</span>mericano</h3>
+
+            <hr />
+
+            <p class="pop-p">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi
+              fugiat voluptas error magnam.
+            </p>
+          </div>
+
+          <article class="pop-card">
+            <img src="./Assets/images/menu-1.jpg" alt="Americano" />
+
+            <h3 class="pop-h3"><span class="pop-h3-span">A</span>mericano</h3>
+
+            <hr />
+
+            <p class="pop-p">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi
+              fugiat voluptas error magnam.
+            </p>
+          </article>
+
+          <article class="pop-card">
+            <img src="./Assets/images/menu-1.jpg" alt="Americano" />
+
+            <h3 class="pop-h3"><span class="pop-h3-span">A</span>mericano</h3>
+
+            <hr />
+
+            <p class="pop-p">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi
+              fugiat voluptas error magnam.
+            </p>
+          </article>
+
+          <article class="pop-card">
+            <img src="./Assets/images/menu-2.jpg" alt="Cappuccino" />
+
+            <h3 class="pop-h3"><span class="pop-h3-span">C</span>appuccino</h3>
+
+            <hr />
+
+            <p class="pop-p">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi
+              fugiat voluptas error magnam.
+            </p>
+          </article>
+          <article class="pop-card">
+            <img src="./Assets/images/menu-1.jpg" alt="Americano" />
+
+            <h3 class="pop-h3"><span class="pop-h3-span">A</span>mericano</h3>
+
+            <hr />
+
+            <p class="pop-p">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi
+              fugiat voluptas error magnam.
+            </p>
+          </article>
+
+          <article class="pop-card">
+            <img src="./Assets/images/menu-2.jpg" alt="Cappuccino" />
+
+            <h3 class="pop-h3"><span class="pop-h3-span">C</span>appuccino</h3>
+
+            <hr />
+
+            <p class="pop-p">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi
+              fugiat voluptas error magnam.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================
+             DAILY MENU
+        ========================= -->
+
+      <section class="daily-menu">
+        <div class="section-title">
+          <img src="./Assets/images/logo.png" alt="" />
+
+          <span> Daily Menu </span>
+        </div>
+
+        <div class="daily-content">
+          <div class="daily-image">
+            <img src="./Assets/images/menu-board.png" alt="Daily Menu" />
+          </div>
+
+          <div class="daily-text">
+            <p>
+              Lorem ipsum dolor sit amet consectetur elit. Repellat alias dicta
+              culpa ullam nobis, modi rem reprehenderit voluptate accusantium
+              voluptas.
+            </p>
+
+            <ol>
+              <li>Lorem ipsum dolor sit.</li>
+
+              <li>Lorem ipsum dolor sit.</li>
+
+              <li>Lorem ipsum dolor sit.</li>
+
+              <li>Lorem ipsum dolor sit.</li>
+
+              <li>Lorem ipsum dolor sit.</li>
+
+              <li>Lorem ipsum dolor sit.</li>
+            </ol>
+
+            <button class="dm-btn">Read More</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer class="f-mean" id="contact">
+      <div class="footer-content">
+        <div>
+          <h3>MAIN MENU</h3>
+
+          <ul>
+            <li><a href="./index.html">HOME</a></li>
+            <li><a href="#">ABOUT US</a></li>
+            <li><a href="#">DIRECTORY</a></li>
+            <li><a href="#">BLOG</a></li>
+            <li><a href="#">OUR SERVICES </a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>ABOUT US</h3>
+
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate
+            amet, deserunt sit.
+          </p>
+        </div>
+
+        <div>
+          <h3>GET SOCIAL</h3>
+
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque
+            alias incidunt.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="copyright">
+      Copyright © 2026 Designed : Shams Rahman Ahmadzai
+    </div>
+  </body>
+</html>
