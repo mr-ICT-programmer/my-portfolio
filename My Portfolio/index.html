@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> Ramiz ghanizada — Full-Satck Developer and cybersecurity analyst</title>
+    <meta
+      name="description"
+      content="Portfolio of Ramiz ghanizada — creative developer building fast, beautiful web experiences."
+    />
+
+    <!-- Prevent theme flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (!t)
+            t = window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <link
+      rel="shortcut icon"
+      href="./assets/images/Neon Full-Stack Cybersecurity Emblem.png"
+      type="image/x-icon"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+
+  <body>
+    <!-- ============ PRELOADER ============ -->
+    <div id="preloader"><div class="loader-ring"></div></div>
+
+    <!-- ============ CURSOR ============ -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- ============ SCROLL PROGRESS ============ -->
+    <div id="progress"></div>
+
+    <!-- ============ BACKGROUND ============ -->
+    <div class="bg-grid"></div>
+
+    <!-- ============ HEADER ============ -->
+    <header id="header">
+      <div class="container nav-inner">
+        <a href="#home" class="logo">
+          <span class="logo-mark">R G</span>
+          <span> Ramiz ghanizada<span class="gradient-text">.</span></span>
+        </a>
+
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            class="icon-btn theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle theme"
+          >
+            <svg
+              class="sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+            <svg
+              class="moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          </button>
+
+          <a href="#contact" class="btn btn-primary" style="padding: 11px 22px"
+            >Hire Me</a
+          >
+
+          <button class="icon-btn burger" id="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ MOBILE MENU ============ -->
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="#home" style="--i: 0">Home</a>
+      <a href="#about" style="--i: 1">About</a>
+      <a href="#skills" style="--i: 2">Skills</a>
+      <a href="#projects" style="--i: 3">Work</a>
+      <a href="#contact" style="--i: 4">Contact</a>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <section id="home">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+
+      <div class="container hero-grid">
+        <!-- LEFT: Text -->
+        <div class="hero-content">
+          <div class="hero-badge" data-reveal>
+            <span class="status-dot"></span>
+            <span>Available for freelance</span>
+            <span class="badge-divider"></span>
+            <span class="badge-loc">🌍 Kabul</span>
+          </div>
+
+          <h1 class="hero-title" data-reveal style="--d: 0.06s">
+            Crafting
+            <span class="hero-word">
+              <span class="gradient-text">digital</span>
+              <svg
+                class="hero-underline"
+                viewBox="0 0 200 12"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M2 8 Q 50 2, 100 6 T 198 5"
+                  stroke="url(#grad)"
+                  stroke-width="3"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+                <defs>
+                  <linearGradient id="grad" x1="0" x2="1">
+                    <stop offset="0%" stop-color="#6366f1" />
+                    <stop offset="50%" stop-color="#a855f7" />
+                    <stop offset="100%" stop-color="#ec4899" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <br />experiences that <span class="gradient-text">convert</span>.
+          </h1>
+
+          <div class="hero-role" data-reveal style="--d: 0.12s">
+            <span class="role-dot"></span>
+            <span class="typed" id="typed"></span><span class="caret"></span>
+          </div>
+
+          <p class="hero-desc" data-reveal style="--d: 0.18s">
+            I'm <strong> Ramiz ghanizada</strong> — a creative developer
+            blending design and code to build fast, accessible products that
+            people actually love using.
+          </p>
+
+          <div class="hero-cta" data-reveal style="--d: 0.24s">
+            <a href="#projects" class="btn btn-primary">
+              <span>View My Work</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+              <span>Let's Talk</span>
+            </a>
+          </div>
+
+          <div class="hero-socials-wrap" data-reveal style="--d: 0.3s">
+            <div class="socials">
+              <a href="#" aria-label="GitHub"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"
+                  /></svg
+              ></a>
+              <a href="#" aria-label="LinkedIn"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.3 8.65 21 10.9 21 14.1V21h-4v-6.1c0-1.45-.03-3.32-2.02-3.32-2.02 0-2.33 1.58-2.33 3.21V21H9z"
+                  /></svg
+              ></a>
+              <a href="#" aria-label="X"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18.9 2H22l-7.1 8.1L23.2 22h-6.6l-5.2-6.8L5.5 22H2.4l7.6-8.7L1.2 2h6.8l4.7 6.2zm-1.1 18h1.7L7.3 3.8H5.5z"
+                  /></svg
+              ></a>
+              <a href="#" aria-label="Dribbble"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.6 4.6a8.3 8.3 0 0 1 1.9 5.2c-.3-.06-3.2-.65-6.1-.29l-.3-.7c2.9-1.2 4.2-2.9 4.5-4.2zM12 3.5c2 0 3.9.8 5.3 2-.2 1.2-1.4 2.8-4.3 3.9A43 43 0 0 0 9.6 4a8.4 8.4 0 0 1 2.4-.5zM8 4.6a51 51 0 0 1 3.4 5.4c-3.6 1-6.8 1-7.2 1a8.5 8.5 0 0 1 3.8-6.4zM3.5 12v-.3c.4 0 4.1.06 8-1.1.2.5.5 1 .7 1.5-3.9 1.1-6 4.2-6.3 4.6A8.4 8.4 0 0 1 3.5 12zm8.5 8.5c-2 0-3.8-.7-5.2-1.8.2-.5 1.7-3.4 6.1-4.9 1.5 4 2.1 7.3 2.3 8.1-1 .4-2.1.6-3.2.6zm4.6-1.4c-.1-.7-.7-3.9-2.1-7.8 2.7-.4 5.1.3 5.4.4a8.5 8.5 0 0 1-3.3 7.4z"
+                  /></svg
+              ></a>
+            </div>
+            <div class="trust-line">
+              <span class="trust-avatars">
+                <span></span><span></span><span></span><span></span>
+              </span>
+              <span class="trust-text"
+                ><strong>45+</strong> happy clients worldwide</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Image + Floating cards -->
+        <div class="hero-visual" data-reveal="scale" style="--d: 0.2s">
+          <!-- Floating top-left card -->
+          <div class="float-card fc-top" data-float="1">
+            <div class="fc-icon">⚡</div>
+            <div>
+              <div class="fc-num">99<span>%</span></div>
+              <div class="fc-lbl">Performance</div>
+            </div>
+          </div>
+
+          <!-- Floating bottom-right card -->
+          <div class="float-card fc-bottom" data-float="2">
+            <div class="fc-icon">🏆</div>
+            <div>
+              <div class="fc-num">1<span>+</span></div>
+              <div class="fc-lbl">Years exp.</div>
+            </div>
+          </div>
+
+          <!-- Floating top-right chip -->
+          <div class="float-chip fc-chip" data-float="3">
+            <span class="pulse-green"></span> Open to work
+          </div>
+
+          <!-- Main image frame -->
+          <div class="img-frame">
+            <div class="img-glow"></div>
+
+            <div class="img-rings">
+              <span class="ring ring-1"></span>
+              <span class="ring ring-2"></span>
+              <span class="ring ring-3"></span>
+            </div>
+
+            <div class="img-wrap">
+              <img
+                src="./assets/images/WhatsApp Image 2026-12-23 at 3.25.46 AM.jpeg"
+                alt="Ramiz ghanizada"
+                class="hero-img"
+                onerror="
+                  this.src =
+                    'https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=800&q=80&auto=format&fit=crop'
+                "
+              />
+              <div class="img-overlay"></div>
+              <div class="img-noise"></div>
+            </div>
+
+            <!-- Corner accents -->
+            <span class="corner corner-tl"></span>
+            <span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span>
+            <span class="corner corner-br"></span>
+
+            <!-- Bottom name tag -->
+            <div class="img-tag">
+              <div class="img-tag-dot"></div>
+              <div>
+                <div class="img-tag-name">Ramiz ghanizada</div>
+                <div class="img-tag-role">Full-Stack Developer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-hint">
+        <div class="mouse"></div>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-reveal>About Me</div>
+          <h2 class="section-title" data-reveal style="--d: 0.06s">
+            Turning ideas into <span class="gradient-text">reality</span>
+          </h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card" data-reveal="left">
+            <div style="font-size: 3rem; margin-bottom: 16px">👋</div>
+            <h3 style="font-size: 1.4rem; margin-bottom: 14px">Who am I?</h3>
+            <p style="color: var(--muted); font-size: 0.96rem">
+              A developer &amp; designer based in Berlin, obsessed with the
+              sweet spot where
+              <strong style="color: var(--text)">clean code</strong> meets
+              <strong style="color: var(--text)">bold design</strong>.
+            </p>
+            <div class="stats">
+              <div class="stat">
+                <div class="stat-num" data-count="6" data-suffix="+">0</div>
+                <div class="stat-label">Years</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num" data-count="80" data-suffix="+">0</div>
+                <div class="stat-label">Projects</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num" data-count="45" data-suffix="+">0</div>
+                <div class="stat-label">Clients</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-text" data-reveal="right">
+            <p>
+              I am a passionate Full Stack Developer, Cybersecurity Enthusiast, and IT Professional with a strong interest in building modern, secure, and scalable digital solutions.
+
+My technical skills include:
+
+**Full Stack Development**
+- HTML5, CSS3, JavaScript
+- React.js and Node.js
+- Python and PHP
+- MySQL and Database Management
+- Responsive Web Design
+- Frontend & Backend Development
+- REST APIs
+
+**Cybersecurity**
+- Kali Linux
+- Network Security
+- Ethical Hacking
+- Penetration Testing Fundamentals
+- Vulnerability Assessment
+- Wireshark
+- Linux System Administration
+- OSINT Fundamentals
+
+**IT Skills**
+- Windows & Linux Administration
+- Computer Networking
+- Troubleshooting & Technical Support
+- System Configuration
+- Network Monitoring
+- Software Installation & Management
+
+I am continuously learning and improving my technical abilities to stay up to date with modern technologies and cybersecurity practices.
+
+My goal is to combine software development and cybersecurity to create innovative, reliable, and secure technology solutions.
+
+**Build. Secure. Innovate.**
+            </p>
+            <p>
+              My approach is simple: understand the problem deeply, prototype
+              fast, and polish relentlessly. I care about
+              <strong>performance</strong>, <strong>accessibility</strong> and
+              those tiny details that make an interface feel alive.
+            </p>
+            <p>
+              When I'm not shipping code, you'll find me exploring typography,
+              experimenting with 3D on the web, or hunting down the perfect
+              espresso.
+            </p>
+            <div
+              style="
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin-top: 28px;
+              "
+            >
+              <a href="#contact" class="btn btn-primary">Work With Me</a>
+              <a href="./assets/images/Ramiz_Ghanizada_CV.pdf" class="btn btn-ghost">
+                Download CV 
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-reveal>Skills</div>
+          <h2 class="section-title" data-reveal style="--d: 0.06s">
+            My <span class="gradient-text">toolkit</span>
+          </h2>
+          <p class="section-sub" data-reveal style="--d: 0.12s">
+            Technologies I work with every day to bring products to life.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card" data-reveal>
+            <div class="skill-head">
+              <div class="skill-icon">⚛️</div>
+              <div>
+                <div class="skill-name">React &amp; Next.js</div>
+                <div class="skill-desc">Component architecture</div>
+              </div>
+            </div>
+            <div class="bar-meta"><span>Expertise</span><span>95%</span></div>
+            <div class="bar"><div class="bar-fill" data-width="95"></div></div>
+          </div>
+
+          <div class="skill-card" data-reveal style="--d: 0.08s">
+            <div class="skill-head">
+              <div class="skill-icon">🎨</div>
+              <div>
+                <div class="skill-name">UI / UX Design</div>
+                <div class="skill-desc">Figma, design systems</div>
+              </div>
+            </div>
+            <div class="bar-meta"><span>Expertise</span><span>88%</span></div>
+            <div class="bar"><div class="bar-fill" data-width="88"></div></div>
+          </div>
+
+          <div class="skill-card" data-reveal style="--d: 0.16s">
+            <div class="skill-head">
+              <div class="skill-icon">🟨</div>
+              <div>
+                <div class="skill-name">JavaScript / TypeScript</div>
+                <div class="skill-desc">Modern ES2024+</div>
+              </div>
+            </div>
+            <div class="bar-meta"><span>Expertise</span><span>92%</span></div>
+            <div class="bar"><div class="bar-fill" data-width="92"></div></div>
+          </div>
+
+          <div class="skill-card" data-reveal style="--d: 0.24s">
+            <div class="skill-head">
+              <div class="skill-icon">✨</div>
+              <div>
+                <div class="skill-name">Animation &amp; Motion</div>
+                <div class="skill-desc">GSAP, Framer Motion</div>
+              </div>
+            </div>
+            <div class="bar-meta"><span>Expertise</span><span>85%</span></div>
+            <div class="bar"><div class="bar-fill" data-width="85"></div></div>
+          </div>
+
+          <div class="skill-card" data-reveal style="--d: 0.32s">
+            <div class="skill-head">
+              <div class="skill-icon">🛠️</div>
+              <div>
+                <div class="skill-name">Backend &amp; APIs</div>
+                <div class="skill-desc">Node, Postgres, Prisma</div>
+              </div>
+            </div>
+            <div class="bar-meta"><span>Expertise</span><span>80%</span></div>
+            <div class="bar"><div class="bar-fill" data-width="80"></div></div>
+          </div>
+
+          <div class="skill-card" data-reveal style="--d: 0.4s">
+            <div class="skill-head">
+              <div class="skill-icon">🚀</div>
+              <div>
+                <div class="skill-name">Performance</div>
+                <div class="skill-desc">Core Web Vitals, SEO</div>
+              </div>
+            </div>
+            <div class="bar-meta"><span>Expertise</span><span>90%</span></div>
+            <div class="bar"><div class="bar-fill" data-width="90"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-reveal>Portfolio</div>
+          <h2 class="section-title" data-reveal style="--d: 0.06s">
+            Selected <span class="gradient-text">work</span>
+          </h2>
+          <p class="section-sub" data-reveal style="--d: 0.12s">
+            A few projects I'm proud of — built with care and lots of coffee.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project" data-reveal data-tilt>
+            <div class="project-thumb t1"><div class="emoji">🛒</div></div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>Nova Commerce</h3>
+                <div class="project-links">
+                  <a href="#" aria-label="Live demo"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"
+                      /></svg
+                  ></a>
+                  <a href="#" aria-label="Source"
+                    ><svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"
+                      /></svg
+                  ></a>
+                </div>
+              </div>
+              <p>
+                A blazing-fast headless storefront with real-time inventory and
+                a checkout that converts.
+              </p>
+              <div class="tags">
+                <span class="tag">Next.js</span><span class="tag">Stripe</span
+                ><span class="tag">Tailwind</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-reveal style="--d: 0.08s" data-tilt>
+            <div class="project-thumb t2"><div class="emoji">📊</div></div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>Pulse Analytics</h3>
+                <div class="project-links">
+                  <a href="#" aria-label="Live demo"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"
+                      /></svg
+                  ></a>
+                  <a href="#" aria-label="Source"
+                    ><svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"
+                      /></svg
+                  ></a>
+                </div>
+              </div>
+              <p>
+                Real-time dashboard visualising millions of data points without
+                breaking a sweat.
+              </p>
+              <div class="tags">
+                <span class="tag">React</span><span class="tag">D3.js</span
+                ><span class="tag">WebSocket</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-reveal style="--d: 0.16s" data-tilt>
+            <div class="project-thumb t3"><div class="emoji">🌿</div></div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>Terra App</h3>
+                <div class="project-links">
+                  <a href="#" aria-label="Live demo"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"
+                      /></svg
+                  ></a>
+                  <a href="#" aria-label="Source"
+                    ><svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"
+                      /></svg
+                  ></a>
+                </div>
+              </div>
+              <p>
+                Carbon-footprint tracker with offline-first PWA support and
+                beautiful charts.
+              </p>
+              <div class="tags">
+                <span class="tag">PWA</span><span class="tag">IndexedDB</span
+                ><span class="tag">Chart.js</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-reveal style="--d: 0.24s" data-tilt>
+            <div class="project-thumb t4"><div class="emoji">🎧</div></div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>Waveform</h3>
+                <div class="project-links">
+                  <a href="#" aria-label="Live demo"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"
+                      /></svg
+                  ></a>
+                  <a href="#" aria-label="Source"
+                    ><svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"
+                      /></svg
+                  ></a>
+                </div>
+              </div>
+              <p>
+                A collaborative music platform with live jam sessions and
+                spatial audio.
+              </p>
+              <div class="tags">
+                <span class="tag">WebAudio</span><span class="tag">WebRTC</span
+                ><span class="tag">Three.js</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-reveal style="--d: 0.32s" data-tilt>
+            <div class="project-thumb t5"><div class="emoji">🔐</div></div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>Vaultify</h3>
+                <div class="project-links">
+                  <a href="#" aria-label="Live demo"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"
+                      /></svg
+                  ></a>
+                  <a href="#" aria-label="Source"
+                    ><svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"
+                      /></svg
+                  ></a>
+                </div>
+              </div>
+              <p>
+                End-to-end encrypted password manager with zero-knowledge
+                architecture.
+              </p>
+              <div class="tags">
+                <span class="tag">TypeScript</span
+                ><span class="tag">Crypto</span><span class="tag">Node</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-reveal style="--d: 0.4s" data-tilt>
+            <div class="project-thumb t6"><div class="emoji">✈️</div></div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3>Nomad Atlas</h3>
+                <div class="project-links">
+                  <a href="#" aria-label="Live demo"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"
+                      /></svg
+                  ></a>
+                  <a href="#" aria-label="Source"
+                    ><svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"
+                      /></svg
+                  ></a>
+                </div>
+              </div>
+              <p>
+                Interactive 3D globe for remote workers to discover cities and
+                coworking spots.
+              </p>
+              <div class="tags">
+                <span class="tag">Three.js</span><span class="tag">Mapbox</span
+                ><span class="tag">GraphQL</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-reveal>Contact</div>
+          <h2 class="section-title" data-reveal style="--d: 0.06s">
+            Let's build something <span class="gradient-text">great</span>
+          </h2>
+          <p class="section-sub" data-reveal style="--d: 0.12s">
+            Got a project in mind? I'm always open to new ideas and
+            collaborations.
+          </p>
+        </div>
+
+        <div class="contact-wrap">
+          <div class="contact-card" data-reveal="left">
+            <h3 style="font-size: 1.2rem; margin-bottom: 8px">Get in touch</h3>
+            <p
+              style="
+                color: var(--muted);
+                font-size: 0.9rem;
+                margin-bottom: 14px;
+              "
+            >
+              I usually reply within 24 hours.
+            </p>
+
+            <div class="contact-item">
+              <div class="ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-10 6L2 7" />
+                </svg>
+              </div>
+              <div>
+                <div class="lbl">Email</div>
+                <div class="val">ramiz.ghanizada0@gmail.com</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <div class="lbl">Location</div>
+                <div class="val">Kabul, Afghanstan</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+              </div>
+              <div>
+                <div class="lbl">Availability</div>
+                <div class="val">Mon – Fri · 9am – 6pm CET</div>
+              </div>
+            </div>
+
+            <div class="socials" style="margin-top: 22px">
+              <a href="#" aria-label="GitHub"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"
+                  /></svg
+              ></a>
+              <a href="#" aria-label="LinkedIn"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.3 8.65 21 10.9 21 14.1V21h-4v-6.1c0-1.45-.03-3.32-2.02-3.32-2.02 0-2.33 1.58-2.33 3.21V21H9z"
+                  /></svg
+              ></a>
+              <a href="#" aria-label="X"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18.9 2H22l-7.1 8.1L23.2 22h-6.6l-5.2-6.8L5.5 22H2.4l7.6-8.7L1.2 2h6.8l4.7 6.2zm-1.1 18h1.7L7.3 3.8H5.5z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+
+          <form
+            class="contact-card"
+            id="contactForm"
+            data-reveal="right"
+            novalidate
+          >
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="John Doe"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="john@example.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="Project inquiry"
+              />
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Tell me about your project..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%">
+              Send Message
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+            </button>
+
+            <div class="form-msg" id="formMsg">
+              ✓ Thanks! Your message has been sent.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+      <div class="container footer-inner">
+        <div>
+          © <span id="year"></span> Ramiz ghanizada. All rights reserved.
+        </div>
+        <div>
+          Designed &amp; built with
+          <span style="color: var(--accent-3)">♥</span> and lots of coffee.
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============ BACK TO TOP ============ -->
+    <button id="toTop" aria-label="Back to top">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
+
+    <script src="./assets/script.js"></script>
+  </body>
+</html>
